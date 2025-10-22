@@ -1,0 +1,63 @@
+aenum; python_version < "3.6"
+alembic>=1.3.0,<1.5
+# TODO: remove when merged
+#   until fix merged and deployed (https://github.com/authomatic/authomatic/pull/195)
+#   old variants:
+#       -e git+https://github.com/fmigneault/authomatic.git@httplib-port#egg=Authomatic
+#       https://github.com/fmigneault/authomatic/archive/httplib-port.zip#egg=Authomatic-1.0.1
+#   new authomatic handles openid install correctly
+#   leave http port until merged:
+authomatic[OpenID] @ https://github.com/fmigneault/authomatic/archive/httplib-port.zip
+bcrypt>=3.1.6
+# FIXME: integrate when implemnted by official package (see https://github.com/bbangert/beaker/issues/201)
+beaker @ https://github.com/crim-ca/beaker/archive/0ac88bcd8cca063a571fc385ffbe9bcc8acaa690.zip
+colander
+cornice<5; python_version < "3"
+cornice; python_version >= "3"
+cornice_swagger>=0.7.0
+dicttoxml
+# futures is required for gunicorn threads
+futures; python_version < "3"
+# flag --paste breaks for >20, must use pserve instead
+gunicorn<20; python_version < "3.5"  # pyup: ignore
+gunicorn>=20; python_version >= "3"
+humanize
+lxml>=3.7
+mako  # controlled by pyramid_mako
+paste
+pastedeploy
+pluggy
+psycopg2-binary>=2.7.1
+pyramid>=1.10.2,<2
+pyramid_beaker==0.8
+pyramid_chameleon>=0.3
+pyramid_mako>=1.0.2
+pyramid_retry==2.1.1
+pyramid_tm>=2.2.1
+python-dotenv
+python2-secrets; python_version <= "3.5"
+pyyaml>=5.1
+requests
+requests_file
+simplejson
+six>=1.12.0
+# 'sqlalchemy==1.4' breaks many integrations with 'sqlalchemy_utils' and 'zope.sqlalchemy'
+# 'zope.sqlalchemy<1.2' enforced for 'Python<3.7' will always need 'sqlalchemy<1.4'
+# 'sqlalchemy_utils' with 'Python>=3.7' could use 'sqlalchemy==1.4' when patched:
+#   https://github.com/kvesteri/sqlalchemy-utils/issues/474
+#   https://github.com/kvesteri/sqlalchemy-utils/issues/505
+#sqlalchemy<1.4
+sqlalchemy==1.3.22
+sqlalchemy_utils<0.36.4; python_version < "3"    # pyup: ignore
+sqlalchemy_utils==0.37.9; python_version >= "3"  # pyup: ignore
+threddsclient==0.4.1; python_version < "3"
+threddsclient>=0.4.1; python_version >= "3"
+transaction
+typing; python_version < "3"
+# typing extension required for TypedDict
+typing_extensions; python_version < "3.8"
+wheel
+webob
+ziggurat_foundations==0.8.4
+zope.interface>=4.7.2,<5
+zope.sqlalchemy==1.6

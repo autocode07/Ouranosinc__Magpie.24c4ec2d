@@ -1,0 +1,5 @@
+# make this directory available as it is referenced by some extensions
+*.*
+!.gitignore
+!custom.css
+!user-registration-procedure.png
